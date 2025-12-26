@@ -1,0 +1,19 @@
+/* client/src/index.css */
+
+:root {
+  font-family: 'Manrope', sans-serif; /* Твой шрифт */
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+body {
+  margin: 0; /* Убирает белые полосы по краям */
+  padding: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+/* Важно для корректных размеров элементов */
+*, *::before, *::after {
+  box-sizing: border-box;
+}

@@ -1,0 +1,243 @@
+/* RESET */
+.catalog-body,
+.catalog-body * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.catalog-body {
+    background-color: #F4F4F0;
+    color: #2C2C2C;
+    font-family: 'Manrope', sans-serif;
+    overflow-x: hidden; /* Убираем горизонтальный скролл */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER */
+.catalog-header-block {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    background-color: #F4F4F0;
+    position: sticky;
+    top: 0;
+    z-index: 1000; /* Подняла слой повыше, чтобы карточки не перекрывали */
+    border-bottom: 1px solid rgba(0,0,0,0.05); /* Легкая линия для разделения */
+}
+
+.catalog-header-left,
+.catalog-header-right {
+    flex: 1;
+}
+
+.catalog-header-center {
+    flex: 2;
+}
+
+.catalog-header-right {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.catalog-logo-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.catalog-logo-text {
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.catalog-nav-link {
+    text-decoration: none;
+    color: inherit;
+    margin-left: 30px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    opacity: 0.6;
+    transition: opacity 0.3s;
+}
+
+.catalog-nav-link-active,
+.catalog-nav-link:hover {
+    opacity: 1;
+    border-bottom: 1px solid currentColor;
+}
+
+/* MAIN LAYOUT */
+.catalog-main {
+    padding: 60px 0 120px 0;
+    width: 100%;
+    max-width: 1600px; /* Сделала пошире, чтобы не было "квадратиной" */
+    margin: 0 auto;
+    flex: 1; /* Чтобы футер прижимался к низу */
+}
+
+.catalog-title-section {
+    text-align: center;
+    margin-bottom: 80px;
+    padding: 0 20px;
+}
+
+.catalog-main-title {
+    font-family: 'Cinzel', serif;
+    font-size: 3rem; /* Чуть увеличила заголовок */
+    font-weight: 400;
+    margin-bottom: 15px;
+    color: #2C2C2C;
+}
+
+.catalog-subtitle {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    color: #666;
+    font-style: italic;
+}
+
+/* GRID */
+.catalog-grid-container {
+    display: grid;
+    /* Карточки будут от 320px и растягиваться на всю доступную ширину */
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 60px 40px; /* Отступы между карточками */
+    padding: 0 40px;
+}
+
+/* CARD */
+.catalog-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.catalog-product-card {
+    cursor: pointer;
+    position: relative;
+    
+    /* АНИМАЦИЯ: Начальное состояние (скрыто) */
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* Класс, который добавляет React для появления */
+.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.catalog-card-image-wrapper {
+    position: relative;
+    width: 100%;
+    padding-top: 120%; /* Сделала карточки чуть более вытянутыми (было 100%) */
+    overflow: hidden;
+    background-color: #e0e0e0;
+    margin-bottom: 25px;
+}
+
+.catalog-img-static,
+.catalog-img-hover {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.catalog-img-static {
+    z-index: 10;
+    opacity: 1;
+}
+
+.catalog-img-hover {
+    z-index: 20;
+    opacity: 0;
+    transform: scale(1.05); /* Легкое увеличение при наведении */
+}
+
+/* Эффект при наведении на карточку */
+.catalog-product-card:hover .catalog-img-hover {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.catalog-card-info {
+    text-align: center;
+}
+
+.catalog-card-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+    color: #2C2C2C;
+}
+
+.catalog-card-meta {
+    display: block;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: #888;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.catalog-product-card:hover .catalog-card-meta {
+    color: #556B2F; /* Зеленоватый оттенок при наведении */
+}
+
+/* FOOTER */
+.catalog-footer {
+    padding: 60px 40px;
+    background-color: #F4F4F0;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    margin-top: auto; /* Прижимаем к низу, если контента мало */
+}
+
+.catalog-footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1600px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.catalog-footer-logo {
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+}
+
+.catalog-footer-link {
+    margin: 0 15px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: #666;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.catalog-footer-link:hover {
+    color: #2C2C2C;
+}
+
+.catalog-footer-copy {
+    font-size: 0.8rem;
+    color: #999;
+}

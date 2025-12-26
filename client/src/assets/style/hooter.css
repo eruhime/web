@@ -1,0 +1,48 @@
+/* FOOTER STYLES */
+.home-footer {
+    padding: 60px 40px;
+    background-color: #F4F4F0;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.home-footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.home-footer-logo {
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+}
+
+.home-footer-link {
+    margin: 0 15px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: #666;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.home-footer-link:hover {
+    color: #2C2C2C;
+}
+
+.home-footer-copy {
+    font-size: 0.8rem;
+    color: #999;
+}
+
+.footer-quote {
+    font-family: 'Cinzel', serif;
+    font-style: italic;
+    color: #666;
+    font-size: 0.95rem;
+    text-align: center;
+}
